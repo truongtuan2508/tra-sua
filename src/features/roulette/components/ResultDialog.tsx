@@ -53,25 +53,25 @@ export function ResultDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <motion.div initial={{ scale: 0.6, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16 }}>
-          <MilkTeaIllustration className="mx-auto h-28 w-auto" />
+          <MilkTeaIllustration className="mx-auto h-24 w-auto sm:h-28" />
         </motion.div>
         <p className="mt-2 text-sm font-bold uppercase tracking-widest text-pink-500">{modeLabel}</p>
-        <DialogTitle className="mt-1 text-3xl leading-tight">
+        <DialogTitle className="mt-1 text-2xl leading-tight [overflow-wrap:anywhere] sm:text-3xl">
           {emoji} {result}
         </DialogTitle>
         <DialogDescription className="mt-2">
           {detail ?? "Vòng quay đã chọn rồi đó, không cãi được đâu nha!"}
         </DialogDescription>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Button onClick={onSpinAgain}>
+        <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <Button className="w-full sm:w-auto" onClick={onSpinAgain}>
             <RotateCcw /> {spinAgainLabel}
           </Button>
-          <Button variant="secondary" onClick={handleShare}>
+          <Button className="w-full sm:w-auto" variant="secondary" onClick={handleShare}>
             {shareState === "copied" ? <Check /> : <Share2 />}
             {shareState === "copied" ? "Đã copy!" : "Chia sẻ"}
           </Button>
           {onSkip && (
-            <Button variant="ghost" onClick={onSkip}>
+            <Button className="w-full sm:w-auto" variant="ghost" onClick={onSkip}>
               <SkipForward /> Bỏ qua thử thách
             </Button>
           )}

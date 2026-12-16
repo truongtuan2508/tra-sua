@@ -23,9 +23,9 @@ export function RoulettePanel({
   title, emoji, subtitle, options, rotation, spinning, result, spinLabel = "Quay ngay", onSpin, onAnimationComplete,
 }: RoulettePanelProps) {
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[1fr_20rem]">
-      <div>
-        <h2 className="font-display text-center text-3xl font-extrabold text-purple-950">{emoji} {title}</h2>
+    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0">
+        <h2 className="font-display text-center text-2xl font-extrabold text-purple-950 sm:text-3xl">{emoji} {title}</h2>
         <p className="mt-1 text-center text-purple-800/75">{subtitle}</p>
         <div className="mt-6">
           <Wheel options={options} rotation={rotation} spinning={spinning} onAnimationComplete={onAnimationComplete} onSpin={onSpin} />
@@ -43,7 +43,7 @@ export function RoulettePanel({
           {options.length < 2 && <p className="mt-3 text-sm font-medium text-pink-600">Cần ít nhất 2 lựa chọn để quay.</p>}
         </div>
       </div>
-      <div>
+      <div className="min-w-0">
         <h3 className="font-display text-xl font-bold text-purple-950">Danh sách lựa chọn</h3>
         <ul className="mt-3 space-y-2">
           {options.map((option) => (

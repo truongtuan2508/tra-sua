@@ -24,7 +24,7 @@ const DialogContent = forwardRef<ElementRef<typeof DialogPrimitive.Content>, Com
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "dialog-content fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-4 border-white bg-gradient-to-b from-pink-50 to-amber-50 p-6 text-center shadow-2xl shadow-pink-400/40 focus:outline-none",
+          "dialog-content fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100dvw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-[2rem] border-4 border-white bg-gradient-to-b from-pink-50 to-amber-50 p-5 text-center shadow-2xl shadow-pink-400/40 focus:outline-none sm:p-6",
           className,
         )}
         {...props}

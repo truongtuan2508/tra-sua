@@ -199,15 +199,15 @@ export function TeaRouletteApp() {
   const wheelMode = mode !== "mystery" && mode !== "custom" ? mode : null;
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-10 sm:px-6">
+    <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-10">
       <header className="text-center">
         <motion.div animate={{ y: [0, -10, 0], rotate: [0, -2, 2, 0] }} transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}>
-          <MilkTeaIllustration className="mx-auto h-36 w-auto drop-shadow-xl sm:h-44" />
+          <MilkTeaIllustration className="mx-auto h-32 w-auto drop-shadow-xl sm:h-44" />
         </motion.div>
         <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1 text-sm font-bold text-pink-600 shadow">
           <Sparkles className="size-4" /> MilkTea Club <Sparkles className="size-4" />
         </p>
-        <h1 className="font-display mt-4 text-5xl font-extrabold leading-tight text-purple-950 sm:text-6xl">Hôm nay uống gì?</h1>
+        <h1 className="font-display mt-4 text-4xl font-extrabold leading-tight text-purple-950 min-[420px]:text-5xl sm:text-6xl">Hôm nay uống gì?</h1>
         <p className="mx-auto mt-3 max-w-xl text-base text-purple-800/80 sm:text-lg">
           Khó chọn quá thì để vòng quay quyết định! Quay một vòng, uống một ly, vui cả nhóm. 🧋
         </p>
@@ -232,21 +232,21 @@ export function TeaRouletteApp() {
             disabled={busy}
             aria-pressed={mode === m.id}
             className={cn(
-              "rounded-[1.75rem] border-4 p-4 text-left shadow-lg shadow-pink-200/50 transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300 disabled:cursor-not-allowed disabled:opacity-60",
+              "min-w-0 rounded-[1.75rem] border-4 p-3 text-left shadow-lg shadow-pink-200/50 transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-pink-300 disabled:cursor-not-allowed disabled:opacity-60 sm:p-4",
               m.cardClass,
               mode === m.id ? "border-pink-500" : "border-white",
               m.id === "custom" && "col-span-2 lg:col-span-1",
             )}
           >
             <span className="text-3xl" aria-hidden>{m.emoji}</span>
-            <span className="font-display mt-2 block text-lg font-bold leading-snug text-purple-950">{m.title}</span>
+            <span className="font-display mt-2 block text-base font-bold leading-snug text-purple-950 sm:text-lg">{m.title}</span>
             <span className="mt-1 block text-sm leading-snug text-purple-800/75">{m.subtitle}</span>
           </button>
         ))}
       </section>
 
       <div ref={panelRef} className="scroll-mt-6">
-        <Card className="mt-8 p-5 sm:p-8">
+        <Card className="mt-8 p-4 sm:p-8">
           {wheelMode ? (
             <RoulettePanel
               key={wheelMode}

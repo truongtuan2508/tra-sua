@@ -20,9 +20,14 @@ body {
   to { opacity: 1; }
 }
 
+/* DialogContent is centered with Tailwind's -translate-x/y-1/2, which uses the
+   standalone `translate` property. Animate that same property (plus `scale`)
+   here — animating `transform: translate(-50%, ...)` instead would stack on
+   top of it, shifting the dialog a full half-width left until the animation
+   ends and it snaps back to center. */
 @keyframes dialog-pop-in {
-  from { opacity: 0; transform: translate(-50%, -48%) scale(0.92); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  from { opacity: 0; translate: -50% -48%; scale: 0.92; }
+  to { opacity: 1; translate: -50% -50%; scale: 1; }
 }
 
 .dialog-overlay[data-state="open"] {
@@ -31,4 +36,11 @@ body {
 
 .dialog-content[data-state="open"] {
   animation: dialog-pop-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-overlay[data-state="open"],
+  .dialog-content[data-state="open"] {
+    animation: none;
+  }
 }
