@@ -48,9 +48,13 @@ export function Wheel({ options, rotation, spinning, onAnimationComplete, onSpin
 
       <motion.div
         className="h-full w-full rounded-full shadow-2xl shadow-pink-300/60 ring-8 ring-white"
+        // Mount at the current rotation: a freshly mounted wheel (mode switch)
+        // must never animate from 0deg on its own.
+        initial={{ rotate: rotation }}
         animate={{ rotate: rotation }}
         transition={{
-          duration: reduceMotion ? 0.01 : SPIN_DURATION_MS / 1000,
+          // Only a real spin animates; resets/mode switches snap instantly.
+          duration: spinning ? (reduceMotion ? 0.01 : SPIN_DURATION_MS / 1000) : 0,
           ease: [0.12, 0.82, 0.08, 1],
         }}
         onAnimationComplete={onAnimationComplete}

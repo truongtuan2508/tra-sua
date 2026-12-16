@@ -121,7 +121,7 @@ export function CustomPanel({
             <>
               <h3 className="font-display text-center text-2xl font-bold text-purple-950">{selected.name}</h3>
               <div className="mt-5">
-                <Wheel options={wheelOptions} rotation={rotation} spinning={spinning} onAnimationComplete={onAnimationComplete} onSpin={() => onSpin(selected)} />
+                <Wheel key={selected.id} options={wheelOptions} rotation={rotation} spinning={spinning} onAnimationComplete={onAnimationComplete} onSpin={() => onSpin(selected)} />
               </div>
               <div className="mt-6 text-center" aria-live="polite">
                 {result && !spinning ? (

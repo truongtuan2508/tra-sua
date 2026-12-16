@@ -44,6 +44,10 @@ export function useRoulette() {
     pendingRef.current = null;
     setSpinning(false);
     setResult(null);
+    // Back to a fresh wheel. Without this, switching mode remounts the wheel
+    // at 0deg and it auto-animates to the previous mode's rotation, then
+    // finishes with no pending result, so no result dialog appears.
+    setRotation(0);
   }, []);
 
   return { rotation, spinning, result, spin, reset, handleAnimationComplete };
